@@ -1,0 +1,23 @@
+{
+  "universe_usage_history": [
+    {
+      "assignment_id": "2026-04-13-initial-squad",
+      "universe": "Alien",
+      "created_at": "2026-04-13T18:32:55Z"
+   }
+  ],
+  "assignment_cast_snapshots": {
+    "2026-04-13-initial-squad": {
+      "universe": "Alien",
+      "agents": [
+        "ripley",
+        "bishop",
+        "dallas",
+        "vasquez",
+        "parker",
+        "scribe",
+        "ralph"
+      ]
+    }
+  }
+}
