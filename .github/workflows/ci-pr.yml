@@ -48,17 +48,17 @@ jobs:
 
       - name: Run unit tests
         run: >
-          dotnet test src/MoreSpeakers.sln
+          dotnet test --solution src/MoreSpeakers.sln
           --configuration ${{ env.CONFIGURATION }}
           --no-build
           --verbosity normal
-          --logger "trx;LogFileName=test-results.trx"
+          --report-trx
 
       - name: Publish test results
         uses: dorny/test-reporter@v1
         if: always()
         with:
           name: Test Results
-          path: '**/test-results.trx'
+          path: '**/*.trx'
           reporter: dotnet-trx
           fail-on-error: true

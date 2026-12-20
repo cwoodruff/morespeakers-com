@@ -4,3 +4,5 @@
 .squad/log/** merge=union
 .squad/orchestration-log/** merge=union
 .squad/casting/*.json text eol=lf
+
+src/MoreSpeakers.*.Tests/*.csproj text eol=lf
