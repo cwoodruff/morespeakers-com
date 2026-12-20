@@ -13,7 +13,7 @@ public class AdminPoliciesTests(CustomWebApplicationFactory authFactory) : IClas
     public async Task Anonymous_requests_redirect_to_login_for_all_policy_pages()
     {
         // Use a factory without test auth override to preserve cookie challenge behavior (302 to login)
-        await using var factory = new WebApplicationFactory<Program>();
+        await using var factory = new TestWebApplicationFactory();
         var client = factory.CreateClient(new WebApplicationFactoryClientOptions
         {
             AllowAutoRedirect = false
