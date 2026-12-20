@@ -9,7 +9,7 @@
         <Authors>Chris Woodruff, Joseph Guadagno</Authors>
         <Product>More Speakers - Data</Product>
         <Description>The More Speakers Web application</Description>
-        <Copyright>Copyright ©2014-2025, Woodruff Solutions, LLC</Copyright>
+        <Copyright>Copyright ©2014-2026, Woodruff Solutions, LLC</Copyright>
         <Title>More Speakers - Data</Title>
     </PropertyGroup>
 
@@ -19,7 +19,6 @@
         <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="11.0.1" />
         <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.1" />
-        <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="11.0.1" />
     </ItemGroup>
 
     <ItemGroup>

@@ -10,7 +10,7 @@
         <Authors>Chris Woodruff, Joseph Guadagno</Authors>
         <Product>More Speakers</Product>
         <Description>The More Speakers Managers application</Description>
-        <Copyright>Copyright ©2014-2025, Woodruff Solutions, LLC</Copyright>
+        <Copyright>Copyright ©2014-2026, Woodruff Solutions, LLC</Copyright>
         <Title>More Speakers - Managers</Title>
     </PropertyGroup>
 
@@ -21,7 +21,6 @@
     <ItemGroup>
         <PackageReference Include="Azure.Storage.Queues" Version="12.28.2" />
         <PackageReference Include="Microsoft.ApplicationInsights" Version="3.2.0" />
-        <PackageReference Include="Microsoft.Extensions.FileProviders.Abstractions" Version="11.0.1" />
         <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.1" />
         <PackageReference Include="SixLabors.Fonts" Version="3.2.1" />
         <PackageReference Include="SixLabors.ImageSharp" Version="4.1.4" />
