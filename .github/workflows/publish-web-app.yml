@@ -150,7 +150,6 @@ jobs:
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          auth-type: IDENTITY
           client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_10E078230EF74086909C0BF5D9DDA195 }}
           tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_CBB0B5C802FD4BE2B74FD8AAB543318E }}
           subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_E705AD9F2203455E900D5E70A99A9252 }}
