@@ -1,25 +1,24 @@
 using FluentAssertions;
 
 using Microsoft.ApplicationInsights;
-using Microsoft.ApplicationInsights.Channel;
-using Microsoft.ApplicationInsights.DataContracts;
 using Microsoft.ApplicationInsights.Extensibility;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Testing;
 
 using Moq;
+using OpenTelemetry;
+using OpenTelemetry.Logs;
 
 using MoreSpeakers.Domain.Interfaces;
 using MoreSpeakers.Domain.Models;
 using MoreSpeakers.Web.Services;
-using MoreSpeakers.Web.Tests.Utility;
 
 namespace MoreSpeakers.Web.Tests;
 
 public sealed class TemplatedEmailSenderTests : IDisposable
 {
     readonly FakeLogger<TemplatedEmailSender> _fakeLogger = new();
-    readonly FakeTelemetryChannel _fakeTelemetryChannel = new();
+    readonly List<LogRecord> _telemetryLogs = [];
     readonly Mock<IRazorPartialToStringRenderer> _stringRendererMock = new ();
 
     readonly User _user = new()
@@ -32,13 +31,26 @@ public sealed class TemplatedEmailSenderTests : IDisposable
     };
 
     readonly TemplatedEmailSender _templatedEmailSender;
+    readonly TelemetryConfiguration _telemetryConfiguration;
+    readonly TelemetryClient _telemetryClient;
 
     public TemplatedEmailSenderTests()
     {
+        _telemetryConfiguration = new TelemetryConfiguration
+        {
+            ConnectionString = "InstrumentationKey=00000000-0000-0000-0000-000000000000",
+            SamplingRatio = 1.0f,
+            DisableOfflineStorage = true,
+            EnableLiveMetrics = false
+        };
+        _telemetryConfiguration.ConfigureOpenTelemetryBuilder(builder => builder
+            .WithLogging(logging => logging.AddInMemoryExporter(_telemetryLogs)));
+        _telemetryClient = new TelemetryClient(_telemetryConfiguration);
+
         _templatedEmailSender = new TemplatedEmailSender(Mock.Of<IEmailSender>(),
             _stringRendererMock.Object,
             _fakeLogger,
-            CreateStubTelemetryClient(_fakeTelemetryChannel));
+            _telemetryClient);
     }
 
     [Fact]
@@ -67,13 +79,13 @@ public sealed class TemplatedEmailSenderTests : IDisposable
     {
         var result = await _templatedEmailSender.SendTemplatedEmail("template", "eventName", "subject", _user, null);
         Assert.True(result.IsSuccess);
-        var telemetryEntry = Assert.Single(_fakeTelemetryChannel.SentTelemetries);
-        var supportProperties = Assert.IsType<ISupportProperties>(telemetryEntry, exactMatch: false);
+        _telemetryClient.Flush();
+        var telemetryEntry = Assert.Single(_telemetryLogs);
+        var attributes = telemetryEntry.Attributes!.ToDictionary(attribute => attribute.Key, attribute => attribute.Value);
 
-        Assert.True(supportProperties.Properties.ContainsKey("Email"));
-        Assert.Equal(_user.Email, supportProperties.Properties["Email"]);
-        Assert.True(supportProperties.Properties.ContainsKey("UserId"));
-        Assert.Equal(_user.Id.ToString(), supportProperties.Properties["UserId"]);
+        Assert.Equal("eventName", attributes["microsoft.custom_event.name"]);
+        Assert.Equal(_user.Email, attributes["Email"]);
+        Assert.Equal(_user.Id.ToString(), attributes["UserId"]);
     }
 
     [Fact]
@@ -113,19 +125,9 @@ public sealed class TemplatedEmailSenderTests : IDisposable
         Assert.Equal("subject", ex.ParamName);
     }
 
-    private static TelemetryClient CreateStubTelemetryClient(ITelemetryChannel telemetryChannel)
-    {
-        var telemetryConfiguration = new TelemetryConfiguration
-        {
-            TelemetryChannel = telemetryChannel,
-            DisableTelemetry = false
-        };
-        return new TelemetryClient(telemetryConfiguration);
-    }
-
     public void Dispose()
     {
-        _fakeTelemetryChannel.Dispose();
+        _telemetryConfiguration.Dispose();
     }
 
     // ───────────────────────────────────────────────────────────────────────────
@@ -193,7 +195,7 @@ public sealed class TemplatedEmailSenderTests : IDisposable
             emailSenderMock.Object,
             _stringRendererMock.Object,
             _fakeLogger,
-            CreateStubTelemetryClient(_fakeTelemetryChannel));
+            _telemetryClient);
 
         // Act
         await sut.SendTemplatedEmail("template", "eventName", "Test Subject", _user, null);
@@ -223,7 +225,7 @@ public sealed class TemplatedEmailSenderTests : IDisposable
             emailSenderMock.Object,
             _stringRendererMock.Object,
             _fakeLogger,
-            CreateStubTelemetryClient(_fakeTelemetryChannel));
+            _telemetryClient);
 
         // Act
         var result = await sut.SendTemplatedEmail("template", "eventName", "Subject", _user, null);

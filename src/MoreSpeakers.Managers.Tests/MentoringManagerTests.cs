@@ -15,15 +15,13 @@ public class MentoringManagerTests
     private readonly Mock<IMentoringDataStore> _dataStoreMock = new();
     private readonly Mock<ILogger<MentoringManager>> _loggerMock = new();
 
-    private MentoringManager CreateSut() => new(_dataStoreMock.Object, _loggerMock.Object, GetInMemoryTelemetryClient());
+    private MentoringManager CreateSut() => new(_dataStoreMock.Object, _loggerMock.Object, GetDisabledTelemetryClient());
     
-    private static TelemetryClient GetInMemoryTelemetryClient()
+    private static TelemetryClient GetDisabledTelemetryClient()
     {
-        var telemetryConfiguration = new TelemetryConfiguration
-        {
-            TelemetryChannel = new Microsoft.ApplicationInsights.Channel.InMemoryChannel(),
-            DisableTelemetry = true // Prevents sending data
-        };
+        TelemetryConfiguration telemetryConfiguration = new();
+        telemetryConfiguration.ConnectionString = "InstrumentationKey=00000000-0000-0000-0000-000000000000";
+        telemetryConfiguration.DisableTelemetry = true;
         return new TelemetryClient(telemetryConfiguration);
     }
     

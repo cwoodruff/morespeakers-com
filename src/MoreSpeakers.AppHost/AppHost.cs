@@ -56,7 +56,7 @@ builder.AddAzureFunctionsProject<MoreSpeakers_Functions>("functions")
     .WithEnvironment("ConnectionStrings__sqldb", db);
 
 // Add the main web application
-builder.AddProject<MoreSpeakers_Web>("web")
+builder.AddDotnetProject("web", Path.Combine(path, @"../MoreSpeakers.Web/MoreSpeakers.Web.csproj"))
     .WithReference(blobs)
     .WithReference(logTable)
     .WithReference(queues)

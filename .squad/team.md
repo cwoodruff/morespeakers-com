@@ -18,6 +18,8 @@
 | Hicks | Data Architect | `.squad/agents/hicks/charter.md` | ✅ Active |
 | Vasquez | Tester | `.squad/agents/vasquez/charter.md` | ✅ Active |
 | Parker | DevOps | `.squad/agents/parker/charter.md` | ✅ Active |
+| Rai | RAI Reviewer | `.squad/agents/rai/charter.md` | ✅ Active |
+| Fact Checker | Devil's Advocate & Verification Agent | `.squad/agents/fact-checker/charter.md` | ✅ Active |
 | Scribe | Session Logger | `.squad/agents/scribe/charter.md` | 📋 Silent |
 | Ralph | Work Monitor | — | 🔄 Monitor |
 

@@ -14,15 +14,13 @@ public class SocialMediaSiteManagerTests
     private readonly Mock<ISocialMediaSiteDataStore> _dataStoreMock = new();
     private readonly Mock<ILogger<SocialMediaSiteManager>> _loggerMock = new();
 
-    private SocialMediaSiteManager CreateSut() => new(_dataStoreMock.Object, _loggerMock.Object, GetInMemoryTelemetryClient());
+    private SocialMediaSiteManager CreateSut() => new(_dataStoreMock.Object, _loggerMock.Object, GetDisabledTelemetryClient());
         
-    private static TelemetryClient GetInMemoryTelemetryClient()
+    private static TelemetryClient GetDisabledTelemetryClient()
     {
-        var telemetryConfiguration = new TelemetryConfiguration
-        {
-            TelemetryChannel = new Microsoft.ApplicationInsights.Channel.InMemoryChannel(),
-            DisableTelemetry = true // Prevents sending data
-        };
+        TelemetryConfiguration telemetryConfiguration = new();
+        telemetryConfiguration.ConnectionString = "InstrumentationKey=00000000-0000-0000-0000-000000000000";
+        telemetryConfiguration.DisableTelemetry = true;
         return new TelemetryClient(telemetryConfiguration);
     }
     

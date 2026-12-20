@@ -466,7 +466,8 @@ public partial class OpenGraphSpeakerProfileImageGenerator(
         FontFamily fontFamily,
         int width = 1200, int height = 630)
     {
-using var canvas = new Image<Rgba32>(width, height);
+        using var canvas = new Image<Rgba32>(width, height);
+        Image canvasImage = canvas;
 
         // Gradient background (Bootstrap United style)
         var gradientBrush = new LinearGradientBrush(
@@ -476,7 +477,7 @@ using var canvas = new Image<Rgba32>(width, height);
             new ColorStop(0f, Color.ParseHex("#E95420")),
             new ColorStop(1f, Color.ParseHex("#F7C873")));
 
-        canvas.Mutate(ctx => ctx.Fill(gradientBrush));
+        canvasImage.Mutate(ctx => ctx.Paint(drawingCanvas => drawingCanvas.Fill(gradientBrush)));
 
         // Adjust the speaker image
         speakerImage.Mutate(x => x.Resize(new ResizeOptions
@@ -486,7 +487,7 @@ using var canvas = new Image<Rgba32>(width, height);
         }));
 
         // Paste speaker image on left
-        canvas.Mutate(ctx => ctx.DrawImage(speakerImage, new Point(0, 0), 1f));
+        canvasImage.Mutate(ctx => ctx.DrawImage(speakerImage, new Point(0, 0), 1f));
 
         // Logo
         var logoWidth = 110;
@@ -494,7 +495,7 @@ using var canvas = new Image<Rgba32>(width, height);
         logoImage.Mutate(x => x.Resize(logoWidth, logoHeight));
 
         // Paste the logo in the center of the width of the gradient background
-        canvas.Mutate(ctx => ctx.DrawImage(logoImage, new Point((width / 2 / 2 - logoWidth / 2) + width / 2, 40), 1f));
+        canvasImage.Mutate(ctx => ctx.DrawImage(logoImage, new Point((width / 2 / 2 - logoWidth / 2) + width / 2, 40), 1f));
 
         // Generate the text elements
         var brandFont = fontFamily.CreateFont(58, FontStyle.Bold);
@@ -507,30 +508,30 @@ using var canvas = new Image<Rgba32>(width, height);
         float labelTop = brandTop + 70;
         float nameTop = labelTop + 90;
 
-        canvas.Mutate(ctx =>
+        canvasImage.Mutate(ctx => ctx.Paint(drawingCanvas =>
         {
             // MoreSpeakers
-            ctx.DrawText(new RichTextOptions(brandFont)
+            drawingCanvas.DrawText(new RichTextOptions(brandFont)
             {
                 Origin = new PointF(textLeft, brandTop),
                 HorizontalAlignment = HorizontalAlignment.Left
-            }, "MoreSpeakers.com", Color.White);
+            }, "MoreSpeakers.com", Brushes.Solid(Color.White), pen: null);
 
             // Speaker Profile
-            ctx.DrawText(new RichTextOptions(labelFont)
+            drawingCanvas.DrawText(new RichTextOptions(labelFont)
             {
                 Origin = new PointF(textLeft, labelTop),
                 HorizontalAlignment = HorizontalAlignment.Left
-            }, "Speaker Profile", Color.White);
+            }, "Speaker Profile", Brushes.Solid(Color.White), pen: null);
 
             // Speaker Name (dynamic)
-            ctx.DrawText(new RichTextOptions(nameFont)
+            drawingCanvas.DrawText(new RichTextOptions(nameFont)
             {
                 Origin = new PointF(textLeft, nameTop),
                 HorizontalAlignment = HorizontalAlignment.Left,
                 WrappingLength = (float) width / 2 - 80
-            }, speakerName, Color.White);
-        });
+            }, speakerName, Brushes.Solid(Color.White), pen: null);
+        }));
 
         // return the final image
         Image image = canvas.Clone();

@@ -4,15 +4,29 @@ using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
+using MoreSpeakers.Web.Tests.Infrastructure;
+
 namespace MoreSpeakers.Web.Tests;
 
-public class AdminAreaAuthorizationTests(WebApplicationFactory<Program> factory)
-    : IClassFixture<WebApplicationFactory<Program>>
+public class AdminAreaAuthorizationTests(TestWebApplicationFactory factory)
+    : IClassFixture<TestWebApplicationFactory>
 {
+    [Fact]
+    public void Test_Factory_Uses_Valid_Test_Connection_String()
+    {
+        using var scope = factory.Services.CreateScope();
+        var configuration = scope.ServiceProvider.GetRequiredService<IConfiguration>();
+
+        Assert.Equal(
+            TestWebApplicationFactory.TestConnectionString,
+            configuration.GetConnectionString("sqldb"));
+    }
+
     [Fact]
     public async Task Anonymous_Get_Admin_Redirects_To_Login()
     {

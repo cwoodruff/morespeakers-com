@@ -1,6 +1,8 @@
 {
-  "assignment_id": "2026-04-13-initial-squad",
-  "current_universe": "Alien",
+  "schema": "squad-agent-provenance/v1",
+  "schema_version": 1,
+  "revision": 1,
+  "generated_at": "2026-12-19T21:24:03.753Z",
   "agents": {
     "ripley": {
       "persistent_name": "Ripley",
@@ -8,7 +10,9 @@
       "role": "Lead",
       "created_at": "2026-04-13T18:32:55Z",
       "legacy_named": false,
-      "status": "active"
+      "status": "active",
+      "display_name": "Ripley",
+      "updated_at": "2026-12-19T21:24:03.753Z"
     },
     "bishop": {
       "persistent_name": "Bishop",
@@ -16,7 +20,9 @@
       "role": "Frontend Dev",
       "created_at": "2026-04-13T18:32:55Z",
       "legacy_named": false,
-      "status": "active"
+      "status": "active",
+      "display_name": "Bishop",
+      "updated_at": "2026-12-19T21:24:03.753Z"
     },
     "dallas": {
       "persistent_name": "Dallas",
@@ -24,7 +30,9 @@
       "role": "Backend Dev",
       "created_at": "2026-04-13T18:32:55Z",
       "legacy_named": false,
-      "status": "active"
+      "status": "active",
+      "display_name": "Dallas",
+      "updated_at": "2026-12-19T21:24:03.753Z"
     },
     "hicks": {
       "persistent_name": "Hicks",
@@ -32,7 +40,9 @@
       "role": "Data Architect",
       "created_at": "2026-04-14T18:56:36Z",
       "legacy_named": false,
-      "status": "active"
+      "status": "active",
+      "display_name": "Hicks",
+      "updated_at": "2026-12-19T21:24:03.753Z"
     },
     "vasquez": {
       "persistent_name": "Vasquez",
@@ -40,7 +50,9 @@
       "role": "Tester",
       "created_at": "2026-04-13T18:32:55Z",
       "legacy_named": false,
-      "status": "active"
+      "status": "active",
+      "display_name": "Vasquez",
+      "updated_at": "2026-12-19T21:24:03.753Z"
     },
     "parker": {
       "persistent_name": "Parker",
@@ -48,23 +60,30 @@
       "role": "DevOps",
       "created_at": "2026-04-13T18:32:55Z",
       "legacy_named": false,
-      "status": "active"
+      "status": "active",
+      "display_name": "Parker",
+      "updated_at": "2026-12-19T21:24:03.753Z"
     },
     "scribe": {
       "persistent_name": "Scribe",
-      "universe": null,
+      "universe": "Alien",
       "role": "Session Logger",
       "created_at": "2026-04-13T18:32:55Z",
       "legacy_named": false,
-      "status": "active"
+      "status": "active",
+      "display_name": "Scribe",
+      "updated_at": "2026-12-19T21:24:03.753Z"
     },
     "ralph": {
       "persistent_name": "Ralph",
-      "universe": null,
+      "universe": "Alien",
       "role": "Work Monitor",
       "created_at": "2026-04-13T18:32:55Z",
       "legacy_named": false,
-      "status": "active"
+      "status": "active",
+      "display_name": "Ralph",
+      "updated_at": "2026-12-19T21:24:03.753Z"
     }
-  }
+  },
+  "transaction_id": "1dda92eb-6f22-4620-acc6-b01050320508"
 }

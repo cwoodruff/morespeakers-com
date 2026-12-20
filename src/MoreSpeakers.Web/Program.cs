@@ -1,5 +1,3 @@
-using Microsoft.ApplicationInsights.Extensibility;
-using Microsoft.ApplicationInsights.WindowsServer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Rewrite;
 
@@ -20,12 +18,14 @@ var builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults();
 
 // Add logging and telemetry
-builder.Services.AddSingleton<ITelemetryInitializer, AzureWebAppRoleEnvironmentTelemetryInitializer>();
-builder.Services.AddApplicationInsightsTelemetry();
+if (!builder.Environment.IsEnvironment("Testing"))
+{
+    builder.Services.AddApplicationInsightsTelemetry();
+}
 
 // Configure the logger
 var fullyQualifiedLogFile = Path.Combine(builder.Environment.ContentRootPath, $"logs{Path.DirectorySeparatorChar}logs.txt");
-ConfigureLogging(builder.Configuration, builder.Services, fullyQualifiedLogFile, "Web");
+ConfigureLogging(builder.Services, fullyQualifiedLogFile, "Web");
 
 // Add settings
 var settings = new Settings
@@ -224,7 +224,7 @@ app.MapExpertiseEndpoints(); // Enable expertise API endpoints
 
 app.Run();
 
-void ConfigureLogging(IConfigurationRoot configurationRoot, IServiceCollection services, string logPath, string applicationName)
+void ConfigureLogging(IServiceCollection services, string logPath, string applicationName)
 {
     var logger = new LoggerConfiguration()
         .Enrich.FromLogContext()
@@ -243,14 +243,6 @@ void ConfigureLogging(IConfigurationRoot configurationRoot, IServiceCollection s
         .CreateLogger();
     services.AddLogging(loggingBuilder =>
     {
-        var appInsightsConnectionString = configurationRoot["APPLICATIONINSIGHTS_CONNECTION_STRING"];
-        if (!string.IsNullOrWhiteSpace(appInsightsConnectionString) && 
-            !appInsightsConnectionString.StartsWith("Set in ", StringComparison.OrdinalIgnoreCase))
-        {
-            loggingBuilder.AddApplicationInsights(configureTelemetryConfiguration: (config) =>
-                    config.ConnectionString = appInsightsConnectionString,
-                configureApplicationInsightsLoggerOptions: (_) => { });
-        }
         loggingBuilder.AddSerilog(logger);
     });
 }
