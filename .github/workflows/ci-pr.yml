@@ -22,6 +22,20 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Create the Six Labors license file
+        run: |
+          cd "${{ env.WORKING_DIRECTORY }}/src/MoreSpeakers.Domain"
+
+          # Create the Six Labors license file
+          echo "${{ secrets.SIX_LABORS_LICENSE }}" > sixlabors.lic
+      
+      - name: Create the Six Labors license file
+        run: |
+          cd "${{ env.WORKING_DIRECTORY }}src/MoreSpeakers.Managers"
+          
+          # Create the Six Labors license file
+          echo "${{ secrets.SIX_LABORS_LICENSE }}" > sixlabors.lic
+
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v4
         with:
